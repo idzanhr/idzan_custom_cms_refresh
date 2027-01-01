@@ -81,7 +81,7 @@ function admin_menu(): array
     return [
         ['Dashboard', 'dash', [['index.php', 'Dashboard']]],
         ['Posts', 'pen', [['list.php?e=posts', 'All posts'], ['edit.php?e=posts', 'Add new post'], ['terms.php?t=category', 'Categories']]],
-        ['Projects', 'case', [['list.php?e=projects', 'All projects'], ['edit.php?e=projects', 'Add new project'], ['terms.php?t=service', 'Services'], ['terms.php?t=tool', 'Tools']]],
+        ['Projects', 'case', [['list.php?e=projects', 'All projects'], ['edit.php?e=projects', 'Add new project'], ['terms.php?t=provided', 'Provided services'], ['terms.php?t=service', 'Services'], ['terms.php?t=tool', 'Tools']]],
         ['Résumé', 'cv', [['list.php?e=experience', 'Work experience'], ['list.php?e=education', 'Education'], ['list.php?e=certifications', 'Certifications']]],
         ['Affiliates', 'link', [['list.php?e=affiliates', 'All affiliates'], ['edit.php?e=affiliates', 'Add new affiliate']]],
         ['Pages', 'page', [['list.php?e=pages', 'All pages'], ['edit.php?e=pages', 'Add new page'], ['list.php?e=contacts', 'Contact links']]],
