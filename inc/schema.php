@@ -21,6 +21,7 @@ const TAXONOMIES = [
     'category' => ['label' => 'Blog categories', 'singular' => 'Category'],
     'service'  => ['label' => 'Services',        'singular' => 'Service'],
     'tool'     => ['label' => 'Tools',           'singular' => 'Tool'],
+    'provided' => ['label' => 'Provided services', 'singular' => 'Provided service'],
 ];
 
 const CONTACT_ICON_OPTIONS = ['' => 'Automatic (from the address)', 'protonmail' => 'Email', 'phone' => 'Phone', 'link' => 'Generic link',
@@ -118,6 +119,8 @@ function entities(): array
                 'started_on'     => ['type' => 'date', 'label' => 'Started'],
                 'url'            => ['type' => 'url', 'label' => 'Project URL', 'help' => 'Opens in a new tab on the site.'],
                 'services'       => ['type' => 'terms', 'taxonomy' => 'service', 'label' => 'Service provided'],
+                'provided'       => ['type' => 'terms', 'taxonomy' => 'provided', 'label' => 'Provided services',
+                                     'help' => 'Filter buttons on the Projects page. Tick as many as apply.'],
                 'tools'          => ['type' => 'terms', 'taxonomy' => 'tool', 'label' => 'Tools used'],
                 'featured_image' => ['type' => 'image', 'label' => 'Featured image', 'alt' => 'featured_alt'],
                 'content'        => ['type' => 'richtext', 'label' => 'Project description'],

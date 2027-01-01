@@ -449,3 +449,15 @@ dialog.lightbox::backdrop { background: rgba(10, 10, 12, .92); }
 
 /* <picture> only chooses the file; layout stays on the <img> inside it. */
 picture { display: contents; }
+
+/* Projects: service filter */
+.proj-filter[hidden], .proj-none[hidden], .card.proj[hidden] { display: none !important; }
+.proj-filter { margin: 0 0 28px; }
+.proj-filter-lbl { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
+.proj-filter-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { font: inherit; font-size: .95rem; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.proj-count { margin: 12px 0 0; color: var(--muted); font-size: .95rem; }
+.proj-none { margin-top: 20px; }

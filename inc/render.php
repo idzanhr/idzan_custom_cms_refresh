@@ -505,10 +505,36 @@ function page_experience(array $x): string
 function page_projects(): string
 {
     $rows = all('SELECT * FROM projects WHERE ' . PUB . ' ORDER BY started_on DESC, id DESC');
-    $h = '<section class="wrap page-head"><h1>' . e(t('Projects')) . '</h1></section><section class="wrap section"><div class="grid cards3">';
+
+    // "Provided services" per project (set in the admin). Only terms used by a published project get a button.
+    $picked = [];   // project id => [term ids]
+    $used = [];     // term id => name
+    if ($rows) {
+        $ids = implode(',', array_map(static fn($r) => (int)$r['id'], $rows));
+        foreach (all("SELECT et.entity_id, t.id, t.name FROM entity_terms et JOIN terms t ON t.id = et.term_id
+                      WHERE et.entity = 'projects' AND t.taxonomy = 'provided' AND et.entity_id IN ($ids)") as $x) {
+            $picked[(int)$x['entity_id']][] = (int)$x['id'];
+            $used[(int)$x['id']] = $x['name'];
+        }
+        asort($used, SORT_NATURAL | SORT_FLAG_CASE);
+    }
+
+    $h = '<section class="wrap page-head"><h1>' . e(t('Projects')) . '</h1></section><section class="wrap section">';
+    if ($used) {
+        // Hidden until site.js runs, so without JavaScript every project is simply listed.
+        $h .= '<div class="proj-filter" data-filter hidden data-tpl="' . e(t('Showing %d of %d projects')) . '">'
+            . '<p class="proj-filter-lbl" id="proj-filter-lbl">' . e(t('Filter by service')) . '</p>'
+            . '<div class="proj-filter-btns" role="group" aria-labelledby="proj-filter-lbl">'
+            . '<button type="button" class="chip" data-all aria-pressed="true">' . e(t('All')) . '</button>';
+        foreach ($used as $tid => $name) {
+            $h .= '<button type="button" class="chip" data-term="' . (int)$tid . '" aria-pressed="false">' . e($name) . '</button>';
+        }
+        $h .= '</div><p class="proj-count" aria-live="polite" data-count></p></div>';
+    }
+    $h .= '<div class="grid cards3">';
     foreach ($rows as $p) {
         $u = url('/project/' . $p['slug'] . '/');
-        $h .= '<article class="card proj">'
+        $h .= '<article class="card proj" data-terms="' . e(implode(' ', $picked[(int)$p['id']] ?? [])) . '">'
             . ($p['featured_image'] ? '<a class="thumb" href="' . e($u) . '" tabindex="-1" aria-hidden="true">' . responsive_img($p['featured_image'], '', '(max-width: 660px) calc(100vw - 32px), (max-width: 1000px) 50vw, 380px') . '</a>' : '')
             . '<h3><a href="' . e($u) . '">' . e($p['title']) . '</a></h3>'
             . ($p['client'] ? '<p class="meta">' . e($p['client']) . '</p>' : '')
@@ -516,7 +542,9 @@ function page_projects(): string
             . '</article>';
     }
     if (!$rows) $h .= '<p>' . e(t('No projects yet.')) . '</p>';
-    $h .= '</div></section>';
+    $h .= '</div>';
+    if ($used) $h .= '<p class="proj-none" data-none hidden>' . e(t('No projects match these services.')) . '</p>';
+    $h .= '</section>';
     return layout(t('Projects'), $h, ['nav' => 'projects', 'path' => url('/projects/')]);
 }
 

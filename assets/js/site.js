@@ -390,3 +390,45 @@
   });
   dlg.addEventListener('close', function () { big.removeAttribute('src'); if (opener) opener.focus(); });
 })();
+
+/* ---------- Projects: filter by service (several can be picked; a project shows if it has any of them) ---------- */
+(function () {
+  'use strict';
+  var box = document.querySelector('[data-filter]');
+  if (!box) return;
+  var cards = document.querySelectorAll('.proj[data-terms]');
+  var chips = box.querySelectorAll('button[data-term]');
+  var allBtn = box.querySelector('[data-all]');
+  var count = box.querySelector('[data-count]');
+  var none = document.querySelector('[data-none]');
+  var tpl = box.getAttribute('data-tpl') || '%d of %d';
+  var picked = {};
+
+  function update() {
+    var any = Object.keys(picked).length > 0;
+    var shown = 0;
+    Array.prototype.forEach.call(cards, function (card) {
+      var ids = card.getAttribute('data-terms').split(' ');
+      var match = !any || ids.some(function (id) { return picked[id]; });
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    Array.prototype.forEach.call(chips, function (b) {
+      b.setAttribute('aria-pressed', picked[b.getAttribute('data-term')] ? 'true' : 'false');
+    });
+    allBtn.setAttribute('aria-pressed', any ? 'false' : 'true');
+    count.textContent = tpl.replace('%d', shown).replace('%d', cards.length);
+    if (none) none.hidden = shown > 0;
+  }
+
+  Array.prototype.forEach.call(chips, function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-term');
+      if (picked[id]) delete picked[id]; else picked[id] = true;
+      update();
+    });
+  });
+  allBtn.addEventListener('click', function () { picked = {}; update(); });
+  box.hidden = false;
+  update();
+})();
