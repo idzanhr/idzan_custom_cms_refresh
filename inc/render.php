@@ -516,6 +516,8 @@ function page_projects(): string
             $picked[(int)$x['entity_id']][] = (int)$x['id'];
             $used[(int)$x['id']] = $x['name'];
         }
+        // Service names in the page's language (from the translations table); English names otherwise.
+        if (lang() !== 'en') { $tm = tr_map('terms', lang()); foreach ($used as $tid => $name) $used[$tid] = $tm[$tid]['name'] ?? $name; }
         asort($used, SORT_NATURAL | SORT_FLAG_CASE);
     }
 

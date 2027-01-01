@@ -70,8 +70,9 @@ function tr_items(): array
         try { $rows = all_raw("SELECT id, {$tf} AS t FROM {$table} WHERE status = 'published' ORDER BY id"); } catch (Throwable $e) { continue; }
         foreach ($rows as $r) $items[] = [$table, (int)$r['id'], (string)$r['t'], $type];
     }
-    foreach (all_raw("SELECT id, name, taxonomy FROM terms WHERE taxonomy IN ('category', 'service') ORDER BY taxonomy, name") as $r) {
-        $items[] = ['terms', (int)$r['id'], (string)$r['name'], $r['taxonomy'] === 'category' ? 'Category' : 'Service'];
+    $termTypes = ['category' => 'Category', 'service' => 'Service', 'provided' => 'Provided service'];
+    foreach (all_raw("SELECT id, name, taxonomy FROM terms WHERE taxonomy IN ('category', 'service', 'provided') ORDER BY taxonomy, name") as $r) {
+        $items[] = ['terms', (int)$r['id'], (string)$r['name'], $termTypes[$r['taxonomy']] ?? 'Term'];
     }
     return $items;
 }

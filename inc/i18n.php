@@ -33,6 +33,7 @@ const TRANSLATE_SETTINGS = ['tagline', 'meta_description', 'about_html', 'footer
 
 /** Interface texts written in the templates (translated once per language, editable in the admin). */
 const UI_STRINGS = [
+    'Filter by service', 'Showing %d of %d projects', 'No projects match these services.',
     'Homepage', 'About Me', 'Blog', 'Projects', 'Contact', 'Menu', 'Main', 'Skip to content', 'Portfolio and Blog', 'Language',
     'About me', 'View my Projects', 'Read Blog', 'Contact me',
     'Page not found', 'Well, This Is Embarrassing', 'Looks like this page/post/project has been misplaced or deleted.',
